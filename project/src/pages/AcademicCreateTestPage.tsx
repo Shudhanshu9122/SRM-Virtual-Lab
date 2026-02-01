@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Save, Plus, Trash2, ChevronLeft, ChevronRight, Image as ImageIcon, Type, Upload, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Save, Plus, Trash2, ChevronLeft, ChevronRight, Image as ImageIcon, Type, Upload, AlertTriangle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
 
@@ -112,7 +112,7 @@ const AcademicCreateTestPage: React.FC = () => {
         try {
           console.log(`Trying to upload to bucket: ${bucketName}`);
           
-          const { error: uploadError, data } = await supabase.storage
+          const { error: uploadError } = await supabase.storage
             .from(bucketName)
             .upload(filePath, file, {
               cacheControl: '3600',
